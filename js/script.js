@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clearCartBtn = document.getElementById('clearCartBtn');
     
     initProductsArray();
+    loadCartFromStorage();
     
     addEventListeners();
     
@@ -29,6 +30,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const saveCartToStorage = () => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+};
+
+const loadCartFromStorage = () => {
+    const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+    if (!savedCart) {
+        return;
+    }
+
+    try {
+        const parsedCart = JSON.parse(savedCart);
+        if (Array.isArray(parsedCart)) {
+            cart = parsedCart;
+        }
+    } catch (error) {
+        console.error('Ошибка чтения корзины из localStorage:', error);
+        cart = [];
+    }
 };
 
 const initProductsArray = () => {
