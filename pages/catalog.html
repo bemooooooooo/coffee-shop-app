@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог кофе</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <h1>Мир кофе</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог кофе</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <h2>Каталог</h2>
+
+        <!-- Фильтр -->
+        <div class="filter-section">
+            <h3>Фильтр по категориям:</h3>
+            <select id="categoryFilter">
+                <option value="all">Все напитки</option>
+                <option value="espresso">Эспрессо</option>
+                <option value="milk">Молочные кофе</option>
+                <option value="black">Черный кофе</option>
+                <option value="dessert">Десертный кофе</option>
+            </select>
+        </div>
+
+        <!-- Корзина -->
+        <div class="cart-section">
+            <h3>Корзина <span id="cartCount">0</span></h3>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Итого: <span id="cartTotal">0</span> ₽</strong>
+            </div>
+            <div class="cart-buttons">
+                <button id="checkoutBtn" class="btn">Оплатить</button>
+                <button id="clearCartBtn" class="btn btn-secondary">Очистить корзину</button>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="products-container" id="productsContainer">
+            <!-- Эспрессо -->
+            <div class="product" data-category="espresso" data-price="150" data-id="1" data-name="Эспрессо">
+                <h3>Эспрессо</h3>
+                <a href="espresso.html">
+                    <img src="../src/espresso_small.jpg" alt="Чашка эспрессо" width="200" height="150">
+                </a>
+                <p class="short-description">Крепкий, насыщенный и бодрящий кофе.</p>
+                <p class="price"><strong>Цена:</strong> 150 ₽</p>
+                <button class="add-to-cart-btn btn"> Добавить в корзину</button>
+                <br>
+                <a class="ref" href="espresso.html">Подробнее об Эспрессо</a>
+                <hr>
+            </div>
+
+
+            <!-- Капучино -->
+            <div class="product" data-category="milk" data-price="200" data-id="2" data-name="Капучино">
+                <h3>Капучино</h3>
+                <a href="cappuccino.html">
+                    <img src="../src/cappuccino_small.jpg" alt="Чашка капучино" width="200" height="150">
+                </a>
+                <p class="short-description">Нежный кофе с бархатистой молочной пеной.</p>
+                <p class="price"><strong>Цена:</strong> 200 ₽</p>
+                <button class="add-to-cart-btn btn"> Добавить в корзину</button>
+                <br>
+                <a class="ref" href="cappuccino.html">Подробнее о Капучино</a>
+                <hr>
+            </div>
+
+
+            <!-- Латте -->
+            <div class="product" data-category="milk" data-price="220" data-id="3" data-name="Латте">
+                <h3>Латте</h3>
+                <a href="latte.html">
+                    <img src="../src/latte_small.jpg" alt="Чашка латте" width="200" height="150">
+                </a>
+                <p class="short-description">Мягкий молочный напиток с легким кофейным оттенком.</p>
+                <p class="price"><strong>Цена:</strong> 220 ₽</p>
+                <button class="add-to-cart-btn btn">Добавить в корзину</button>
+                <br>
+                <a class="ref" href="latte.html">Подробнее о Латте</a>
+                <hr>
+            </div>
+
+
+            <!-- Раф -->
+            <div class="product" data-category="dessert" data-price="250" data-id="4" data-name="Раф">
+                <h3>Раф-кофе</h3>
+                <a href="raf.html">
+                    <img src="../src/raf_small.jpg" alt="Чашка раф-кофе" width="200" height="150">
+                </a>
+                <p class="short-description">Десертный кофейный напиток с нежной сливочной текстурой.</p>
+                <p class="price"><strong>Цена:</strong> 250 ₽</p>
+                <button class="add-to-cart-btn btn">Добавить в корзину</button>
+                <br>
+                <a class="ref" href="raf.html">Подробнее о Раф-кофе</a>
+                <hr>
+            </div>
+
+
+            <!-- Американо -->
+            <div class="product" data-category="black" data-price="120" data-id="5" data-name="Американо">
+                <h3>Американо</h3>
+                <a href="americano.html">
+                    <img src="../src/americano_small.jpg" alt="Чашка американо" width="200" height="150">
+                </a>
+                <p class="short-description">Классический черный кофе с мягким вкусом.</p>
+                <p class="price"><strong>Цена:</strong> 120 ₽</p>
+                <button class="add-to-cart-btn btn">Добавить в корзину</button>
+                <br>
+                <a class="ref" href="americano.html">Подробнее об Американо</a>
+                <hr>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Все права защищены. 2024</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+</html>
