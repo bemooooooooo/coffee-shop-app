@@ -1,4 +1,5 @@
 let cart = []
+const CART_STORAGE_KEY = 'coffee_cart'
 
 let products = []
 
@@ -25,6 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
     
     updateCartDisplay();
 });
+
+const saveCartToStorage = () => {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+};
 
 const initProductsArray = () => {
     const productElements = document.querySelectorAll('.product');
@@ -78,6 +83,7 @@ const addToCart = (event) => {
     };
     
     cart.push(product);
+    saveCartToStorage();
     
     updateCartDisplay();
     
@@ -86,6 +92,7 @@ const addToCart = (event) => {
 
 const removeFromCart = (index) => {
     cart.splice(index, 1);
+    saveCartToStorage();
     
     updateCartDisplay();
 };
@@ -97,6 +104,7 @@ const clearCart = () => {
     }
     
     cart = [];
+    saveCartToStorage();
     
     updateCartDisplay();
     
@@ -154,6 +162,7 @@ const checkout = () => {
     alert(`Покупка прошла успешно! Сумма заказа: ${total} ₽. Спасибо за покупку!`);
     
     cart = [];
+    saveCartToStorage();
     
     updateCartDisplay();
 };
